@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancer Awareness & Support</title>
+
+  <!-- Link external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation / Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo">HopeCare<span>.</span></div>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">Awareness</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Landing / Hero Section (Short message + banner image) -->
+  <main id="home" class="hero">
+    <div class="container hero-content">
+      <!-- Text block -->
+      <div class="hero-text">
+        <h1>Together Against Cancer</h1>
+        <p>
+          Early detection, emotional support, and the right information can
+          change lives. Join us in spreading awareness and standing by
+          patients and caregivers.
+        </p>
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+      </div>
+
+      <!-- Banner image block -->
+      <div class="hero-image">
+        <!-- You can replace this image URL with your own banner -->
+        <img
+          src="icon.jpg"
+          alt="Cancer awareness banner"
+        />
+      </div>
+    </div>
+  </main>
+
+  <!-- Awareness Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>Why Cancer Awareness Matters</h2>
+
+      <div class="grid-2">
+        <p>
+          Awareness encourages regular check-ups, screening, and early
+          diagnosis. Many cancers are treatable when detected at an early
+          stage, improving survival rates and quality of life.
+        </p>
+        <p>
+          Sharing accurate information also helps reduce fear and stigma.
+          When communities talk openly about cancer, more people seek help
+          and support without hesitation.
+        </p>
+      </div>
+
+      <!-- Small information cards -->
+      <div class="cards">
+        <div class="card">
+          <h3>Know the Signs</h3>
+          <p>
+            Persistent pain, unexplained weight loss, unusual lumps, or
+            prolonged fatigue are some signs that should not be ignored.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Regular Screening</h3>
+          <p>
+            Screening tests such as mammograms, Pap smears, and colonoscopies
+            can detect cancer before symptoms appear.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Healthy Lifestyle</h3>
+          <p>
+            Balanced diet, physical activity, avoiding tobacco, and
+            moderating alcohol intake can lower cancer risk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support Section + Real-time Quotes (Bonus requirement) -->
+  <section id="support" class="section section-alt">
+    <div class="container support-layout">
+      <!-- Support text -->
+      <div class="support-text">
+        <h2>Support for Patients & Families</h2>
+        <p>
+          No one should face cancer alone. Emotional support, counseling,
+          and peer groups help patients and caregivers cope with the journey.
+        </p>
+
+        <ul class="bullet-list">
+          <li>Emotional and mental health support</li>
+          <li>Patient & caregiver support groups</li>
+          <li>Access to reliable medical information</li>
+          <li>Community-driven help and volunteering</li>
+        </ul>
+      </div>
+
+      <!-- Real-time quotes box (fetched from public API) -->
+      <div class="quotes-box">
+        <h3>Daily Hope Quote</h3>
+
+        <!-- Quote text + author -->
+        <p id="quote-text" class="quote-text">
+          Loading an uplifting quote...
+        </p>
+        <p id="quote-author" class="quote-author"></p>
+
+        <!-- Button to fetch a new quote -->
+        <button id="new-quote-btn" class="btn-secondary">
+          New Quote
+        </button>
+
+        <p class="quote-note">
+          Quotes are fetched in real-time from a public quote API.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (Contact Form: Name, Email, Message) -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p class="section-subtitle">
+        Reach out if you need support, want to volunteer, or have questions.
+      </p>
+
+      <div class="contact-layout">
+        <!-- Contact Form (front-end only, no backend) -->
+        <form class="contact-form" id="contact-form">
+          <!-- Name input -->
+          <div class="form-group">
+            <label for="name">Name<span>*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+          </div>
+
+          <!-- Email input -->
+          <div class="form-group">
+            <label for="email">Email<span>*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <!-- Message textarea -->
+          <div class="form-group">
+            <label for="message">Message<span>*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="How can we help you?"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="btn-primary full-width">
+            Send Message
+          </button>
+
+          <!-- Small status text shown after submit -->
+          <p id="form-status" class="form-status"></p>
+        </form>
+
+        <!-- Side text for contact section -->
+        <div class="contact-info">
+          <h3>We’re Here for You</h3>
+          <p>
+            While this is a demo page without a backend, imagine this as a
+            safe space where you can ask questions, share your story, or
+            request support.
+          </p>
+          <p>
+            You can also reach local hospitals, cancer support NGOs, and
+            helplines for immediate assistance and verified information.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2025 HopeCare – Cancer Awareness & Support</p>
+      <p class="footer-note">
+        This is an assignment demo page created for an internship application.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript: Bonus (real-time quotes) + simple form handling -->
+  <script>
+    // ========== Real-time quote fetching using public API ==========
+    const quoteTextEl = document.getElementById("quote-text");
+    const quoteAuthorEl = document.getElementById("quote-author");
+    const newQuoteBtn = document.getElementById("new-quote-btn");
+
+    // Function to fetch a random quote from Quotable API
+    async function fetchQuote() {
+      try {
+        quoteTextEl.textContent = "Fetching a new quote...";
+        quoteAuthorEl.textContent = "";
+
+        const response = await fetch("https://api.quotable.io/random");
+        if (!response.ok) {
+          throw new Error("Failed to fetch quote");
+        }
+
+        const data = await response.json();
+
+        // Show quote content and author
+        quoteTextEl.textContent = `"${data.content}"`;
+        quoteAuthorEl.textContent = data.author ? `— ${data.author}` : "";
+      } catch (error) {
+        // Fallback message if API fails
+        quoteTextEl.textContent =
+          "Could not load a quote right now. Please try again.";
+        quoteAuthorEl.textContent = "";
+        console.error(error);
+      }
+    }
+
+    // Fetch first quote when page loads
+    fetchQuote();
+
+    // Fetch new quote when button is clicked
+    if (newQuoteBtn) {
+      newQuoteBtn.addEventListener("click", fetchQuote);
+    }
+
+    // ========== Simple front-end-only form handling ==========
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", function (e) {
+        // Prevent actual form submission / page reload
+        e.preventDefault();
+
+        // Read values
+        const name = contactForm.name.value.trim();
+        const email = contactForm.email.value.trim();
+        const message = contactForm.message.value.trim();
+
+        // Very basic validation (HTML required attributes already help)
+        if (!name || !email || !message) {
+          formStatus.textContent = "Please fill in all required fields.";
+          formStatus.style.color = "#e91e63";
+          return;
+        }
+
+        // Show success message (no backend in this assignment)
+        formStatus.textContent =
+          "Thank you for reaching out. This is a demo form (no backend connected).";
+        formStatus.style.color = "green";
+
+        // Clear form fields
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>

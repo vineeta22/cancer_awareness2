@@ -1,0 +1,379 @@
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Color variables and general theme */
+:root {
+  --primary: #e91e63;
+  --primary-soft: #fce4ec;
+  --dark: #222;
+  --text: #444;
+  --bg: #f9fafb;
+  --white: #ffffff;
+  --border: #e0e0e0;
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --radius-lg: 16px;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* General layout helpers */
+.container {
+  width: min(1100px, 100% - 2.5rem);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-alt {
+  background: var(--primary-soft);
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+.section-subtitle {
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+/* Header / Navigation bar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--dark);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+}
+
+/* Small underline animation on hover */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.2s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hero / Landing section */
+.hero {
+  padding: 4rem 0 3rem;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+.hero-text p {
+  margin-bottom: 1.5rem;
+  max-width: 520px;
+}
+
+/* Hero banner image */
+.hero-image img {
+  width: 100%;
+  display: block;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  object-fit: cover;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(233, 30, 99, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(233, 30, 99, 0.35);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--primary);
+  border: 1px solid rgba(233, 30, 99, 0.4);
+}
+
+.btn-secondary:hover {
+  background: #fdf2f7;
+}
+
+/* Two-column text layout in awareness section */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Cards for awareness tips */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+}
+
+.card h3 {
+  margin-bottom: 0.6rem;
+  color: var(--dark);
+}
+
+/* Support + Quotes section layout */
+.support-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* Bullet points list under support */
+.bullet-list {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+/* Quotes box styling */
+.quotes-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+}
+
+.quote-text {
+  font-style: italic;
+  margin: 1rem 0 0.5rem;
+}
+
+.quote-author {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.quote-note {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* Contact section layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* Contact form card */
+.contact-form {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+}
+
+/* Form groups (label + input/textarea) */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+
+.form-group label span {
+  color: var(--primary);
+}
+
+/* Input + textarea controls */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+  resize: vertical;
+}
+
+/* Focus state for inputs */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+
+/* Make button full width in form */
+.full-width {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Status text after form submission */
+.form-status {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* Text block to the right of form */
+.contact-info {
+  font-size: 0.95rem;
+}
+
+/* Footer styles */
+.site-footer {
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: var(--white);
+}
+
+.footer-content {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.footer-note {
+  margin-top: 0.3rem;
+}
+
+/* ===================== Responsive styles ===================== */
+
+@media (max-width: 900px) {
+  /* Stack columns on smaller screens */
+  .hero-content,
+  .grid-2,
+  .cards,
+  .support-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 3.25rem;
+  }
+
+  /* Show hero image first on small screens */
+  .hero-image {
+    order: -1;
+  }
+
+  .cards {
+    gap: 1rem;
+  }
+
+  /* Hide navigation links on very small screens (simple version) */
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .hero-text h1 {
+    font-size: 1.9rem;
+  }
+
+  .container {
+    width: min(100% - 1.5rem, 900px);
+  }
+}
